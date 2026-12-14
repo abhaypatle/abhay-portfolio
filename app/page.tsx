@@ -12,10 +12,10 @@ import {
   ExternalLink,
   FileText,
   FolderGit2,
-  Github,
+  Code2,
   Globe,
   Layers,
-  Linkedin,
+  Briefcase,
   Mail,
   Phone,
   X,
@@ -618,7 +618,7 @@ export default function PortfolioPage() {
                 rel="noreferrer"
                 className="inline-flex items-center gap-1.5 rounded-xl border border-slate-800 bg-slate-900/70 px-3.5 py-2.5 text-sm text-slate-300 transition hover:border-slate-700 hover:text-white"
               >
-                <Github className="h-4 w-4" />
+                <Code2 className="h-4 w-4" />
                 <span>GitHub</span>
               </a>
 
@@ -628,7 +628,7 @@ export default function PortfolioPage() {
                 rel="noreferrer"
                 className="inline-flex items-center gap-1.5 rounded-xl border border-slate-800 bg-slate-900/70 px-3.5 py-2.5 text-sm text-slate-300 transition hover:border-slate-700 hover:text-white"
               >
-                <Linkedin className="h-4 w-4" />
+                <Briefcase className="h-4 w-4" />
                 <span>LinkedIn</span>
               </a>
 
@@ -1257,3 +1257,4 @@ export default function PortfolioPage() {
     </div>
   );
 }
+
