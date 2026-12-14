@@ -32,6 +32,7 @@ interface ResumeTrack {
   roleTitle: string;
   summary: string;
   highlights: string[];
+  pdfUrl: string;
 }
 
 interface ExperienceItem {
@@ -137,7 +138,7 @@ const RESUME_TRACKS: Record<TrackKey, ResumeTrack> = {
       "SAHARA: FastAPI GenAI microservice & React/Node.js/MongoDB wellness platform achieving 86.44% crisis recall on 120-message benchmark.",
       "IAM Guard AI Auditor v2.0: Event-driven AWS Lambda + Amazon Bedrock policy auditor with 0-100 risk scoring & least-privilege diffs.",
       "Nagpur Pulse: Viksit Nagpur Hackathon 2026 - XGBoost + TreeSHAP explainable traffic risk & patrol dispatch API.",
-    ],
+    ],`r`n    pdfUrl: "/resumes/master.pdf",
   },
   ai: {
     id: "ai",
@@ -150,7 +151,7 @@ const RESUME_TRACKS: Record<TrackKey, ResumeTrack> = {
       "Multi-turn GenAI clinical risk assessment (PHQ-9/GAD-7) with deterministic fallback responses and Pytest test suites.",
       "AI Fellow @ Handshake AI: RLHF preference ranking, rubric design, terminal CLI benchmarks, and English/Hindi/Marathi evaluation.",
       "180-hour Microsoft, Nirmaan & Redington AI/ML Intensive Program + IndiaAI & TCS iON YUVA AI for All.",
-    ],
+    ],`r`n    pdfUrl: "/resumes/ai-engineer.pdf",
   },
   cloud: {
     id: "cloud",
@@ -163,7 +164,7 @@ const RESUME_TRACKS: Record<TrackKey, ResumeTrack> = {
       "Real-time IAM JSON policy auditing on AWS Lambda + Amazon Bedrock with Boto3 remediation diffs and Zero-Trust controls.",
       "Codewrkx AWS Graduate Cloud Skills Accelerator: Terraform, VPC, Docker, Amazon ECS, ALB, and GitHub Actions CI/CD.",
       "AWS Academy Graduate (Cloud Foundations & Cloud Architecting) + 4x EduSkills/AWS virtual internships.",
-    ],
+    ],`r`n    pdfUrl: "/resumes/aws-cloud.pdf",
   },
   fullstack: {
     id: "fullstack",
@@ -176,7 +177,7 @@ const RESUME_TRACKS: Record<TrackKey, ResumeTrack> = {
       "Co-Founder @ AsvaTech: React/TypeScript frontend, FastAPI backend with founders-only admin dashboard, and mobile re-commerce/QR platform.",
       "JWT authentication with refresh-token rotation, bcrypt hashing, rate limiting, CORS, and automated Pytest suites.",
       "Training in Python Full Stack at QSpiders (Wakad, Pune) alongside active client & hackathon deployments.",
-    ],
+    ],`r`n    pdfUrl: "/resumes/python-fullstack.pdf",
   },
 };
 
@@ -1399,8 +1400,7 @@ export default function PortfolioPage() {
               </div>
 
               <div className="mt-5 flex justify-end gap-3">
-                <button
-                  onClick={() => window.print()}
+                <a href={currentResume.pdfUrl} download className="inline-flex items-center gap-2 rounded-xl border border-cyan-500/40 bg-slate-950 px-4 py-2 text-sm font-medium text-cyan-300 transition hover:border-cyan-400">Download ATS PDF</a><button onClick={() => window.print()}
                   className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 to-sky-400 px-4 py-2 text-sm font-semibold text-slate-950 transition hover:brightness-110"
                 >
                   <Download className="h-4 w-4" />
@@ -1414,3 +1414,4 @@ export default function PortfolioPage() {
     </div>
   );
 }
+
