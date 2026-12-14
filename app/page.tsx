@@ -6,16 +6,16 @@ import {
   ArrowUpRight,
   Award,
   BookOpen,
+  Briefcase,
   Check,
+  Code2,
   Copy,
   Download,
   ExternalLink,
   FileText,
   FolderGit2,
-  Code2,
   Globe,
   Layers,
-  Briefcase,
   Mail,
   Phone,
   X,
@@ -67,6 +67,64 @@ interface GalleryItem {
   description: string;
 }
 
+/* Custom Video-Style Glowing Geometric & Node SVG Symbols */
+function BrandCubeSymbol({ className = "h-8 w-8" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 40 40" fill="none" className={className}>
+      <defs>
+        <linearGradient id="cyberGrad" x1="4" y1="4" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#38BDF8" />
+          <stop offset="50%" stopColor="#818CF8" />
+          <stop offset="100%" stopColor="#F59E0B" />
+        </linearGradient>
+      </defs>
+      <polygon
+        points="20,3 35,11.5 35,28.5 20,37 5,28.5 5,11.5"
+        stroke="url(#cyberGrad)"
+        strokeWidth="1.8"
+        fill="rgba(56, 189, 248, 0.08)"
+      />
+      <polygon
+        points="20,10 29,15 29,25 20,30 11,25 11,15"
+        stroke="#38BDF8"
+        strokeWidth="1.2"
+        strokeOpacity="0.7"
+      />
+      <line x1="20" y1="3" x2="20" y2="10" stroke="#38BDF8" strokeWidth="1.2" />
+      <line x1="35" y1="11.5" x2="29" y2="15" stroke="#818CF8" strokeWidth="1.2" />
+      <line x1="35" y1="28.5" x2="29" y2="25" stroke="#F59E0B" strokeWidth="1.2" />
+      <line x1="20" y1="37" x2="20" y2="30" stroke="#F59E0B" strokeWidth="1.2" />
+      <line x1="5" y1="28.5" x2="11" y2="25" stroke="#38BDF8" strokeWidth="1.2" />
+      <line x1="5" y1="11.5" x2="11" y2="15" stroke="#818CF8" strokeWidth="1.2" />
+      <circle cx="20" cy="20" r="2.8" fill="#38BDF8" />
+    </svg>
+  );
+}
+
+function NeuralNodeSymbol({ accent = "#38BDF8" }: { accent?: string }) {
+  return (
+    <svg viewBox="0 0 36 36" fill="none" className="h-8 w-8 shrink-0">
+      <rect
+        x="2"
+        y="2"
+        width="32"
+        height="32"
+        rx="10"
+        fill="rgba(15, 23, 42, 0.9)"
+        stroke={accent}
+        strokeOpacity="0.45"
+        strokeWidth="1.3"
+      />
+      <circle cx="18" cy="11" r="2.4" fill={accent} />
+      <circle cx="11" cy="23" r="2.4" fill="#818CF8" />
+      <circle cx="25" cy="23" r="2.4" fill="#F59E0B" />
+      <line x1="18" y1="11" x2="11" y2="23" stroke={accent} strokeWidth="1.3" strokeOpacity="0.75" />
+      <line x1="18" y1="11" x2="25" y2="23" stroke="#F59E0B" strokeWidth="1.3" strokeOpacity="0.75" />
+      <line x1="11" y1="23" x2="25" y2="23" stroke="#818CF8" strokeWidth="1.3" strokeOpacity="0.75" />
+    </svg>
+  );
+}
+
 const RESUME_TRACKS: Record<TrackKey, ResumeTrack> = {
   master: {
     id: "master",
@@ -78,7 +136,7 @@ const RESUME_TRACKS: Record<TrackKey, ResumeTrack> = {
     highlights: [
       "SAHARA: FastAPI GenAI microservice & React/Node.js/MongoDB wellness platform achieving 86.44% crisis recall on 120-message benchmark.",
       "IAM Guard AI Auditor v2.0: Event-driven AWS Lambda + Amazon Bedrock policy auditor with 0-100 risk scoring & least-privilege diffs.",
-      "Nagpur Pulse: 2nd Prize at Viksit Nagpur Hackathon 2026 - XGBoost + TreeSHAP explainable traffic risk & patrol dispatch API.",
+      "Nagpur Pulse: Viksit Nagpur Hackathon 2026 - XGBoost + TreeSHAP explainable traffic risk & patrol dispatch API.",
     ],
   },
   ai: {
@@ -213,6 +271,7 @@ const PROJECTS: ProjectItem[] = [
       "Deterministic Safety Fallback + MongoDB",
     ],
     github: "https://github.com/abhaypatle",
+    live: "https://sahara-six-swart.vercel.app/",
   },
   {
     id: "iam-guard",
@@ -232,14 +291,14 @@ const PROJECTS: ProjectItem[] = [
       "Amazon Bedrock Risk Reasoning (0-100)",
       "Boto3 Least-Privilege Diff Output",
     ],
-    github: "https://github.com/abhaypatle",
+    github: "https://github.com/abhaypatle/IAM-Guard-AI-Auditor",
   },
   {
     id: "nagpur-pulse",
     title: "Nagpur Pulse - Real-Time Traffic Risk & Dispatch Engine",
     subtitle: "Explainable XGBoost + TreeSHAP geospatial risk API for dynamic police patrol allocation.",
     category: "AI / GenAI",
-    badge: "2nd Prize - Viksit Nagpur Hackathon 2026",
+    badge: "Viksit Nagpur Hackathon 2026",
     stack: ["Python", "XGBoost", "TreeSHAP", "FastAPI", "Scikit-Learn", "Geospatial Analytics"],
     points: [
       "Processed historical accident logs, speed variance, and weather data into structured junction risk features.",
@@ -253,6 +312,7 @@ const PROJECTS: ProjectItem[] = [
       "Async FastAPI Dispatch Endpoints",
     ],
     github: "https://github.com/abhaypatle",
+    live: "https://nagpur-pulse.vercel.app/",
   },
   {
     id: "plant-ai",
@@ -317,7 +377,7 @@ const SKILL_GROUPS: Record<string, { name: string; context: string }[]> = {
     { name: "Generative AI & Agentic Workflows", context: "SAHARA, ArchitectAI, LangChain / LangGraph" },
     { name: "RAG & Prompt Engineering", context: "Context retrieval & safety guardrails" },
     { name: "LLM Evaluation & RLHF", context: "Handshake AI Fellow & HAI Rubrics Academy" },
-    { name: "XGBoost, Scikit-Learn & TreeSHAP", context: "Nagpur Pulse (2nd Prize Hackathon)" },
+    { name: "XGBoost, Scikit-Learn & TreeSHAP", context: "Nagpur Pulse (Viksit Nagpur Hackathon 2026)" },
     { name: "PyTorch & Computer Vision (ResNet18)", context: "AI Plant Identifier & PDF diagnostics" },
   ],
   "AWS Cloud & DevOps": [
@@ -428,9 +488,9 @@ export default function PortfolioPage() {
   const [transformMode, setTransformMode] = useState<0 | 1 | 2>(0);
 
   const { scrollYProgress } = useScroll();
-  const yLayerOne = useTransform(scrollYProgress, [0, 1], [0, -70]);
-  const yLayerTwo = useTransform(scrollYProgress, [0, 1], [0, 65]);
-  const rotateLayer = useTransform(scrollYProgress, [0, 1], [0, 18]);
+  const yLayerOne = useTransform(scrollYProgress, [0, 1], [0, -75]);
+  const yLayerTwo = useTransform(scrollYProgress, [0, 1], [0, 70]);
+  const rotateLayer = useTransform(scrollYProgress, [0, 1], [0, 24]);
 
   const currentResume = RESUME_TRACKS[selectedTrack];
 
@@ -451,84 +511,130 @@ export default function PortfolioPage() {
   };
 
   return (
-    <div className="relative min-h-screen overflow-x-hidden bg-[#060913] text-slate-100 selection:bg-sky-500/30 selection:text-sky-200">
+    <div className="relative min-h-screen overflow-x-hidden bg-[#040711] text-slate-100 selection:bg-cyan-400/30 selection:text-cyan-100">
+      {/* Video-Matched Midnight Obsidian + Cyan / Indigo / Amber 4D Background */}
       <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
         <div
-          className="absolute inset-0 opacity-35"
+          className="absolute inset-0 opacity-40"
           style={{
-            backgroundImage: "radial-gradient(rgba(148, 163, 184, 0.16) 1px, transparent 1px)",
-            backgroundSize: "28px 28px",
+            backgroundImage:
+              "radial-gradient(rgba(56, 189, 248, 0.2) 1px, transparent 1px), radial-gradient(rgba(129, 140, 248, 0.14) 1px, transparent 1px)",
+            backgroundSize: "34px 34px",
+            backgroundPosition: "0 0, 17px 17px",
           }}
         />
 
+        {/* Glow 1: Electric Cyan */}
         <motion.div
           animate={{
-            opacity: transformMode === 0 ? 0.42 : 0.14,
-            scale: transformMode === 0 ? 1.06 : 0.94,
+            opacity: transformMode === 0 ? 0.5 : 0.2,
+            scale: transformMode === 0 ? 1.08 : 0.94,
           }}
           transition={{ duration: 0.9, ease: "easeInOut" }}
           style={{ y: yLayerOne }}
-          className="absolute -top-32 -left-24 h-[460px] w-[460px] rounded-full bg-sky-500/25 blur-[130px]"
+          className="absolute -top-36 -left-24 h-[520px] w-[520px] rounded-full bg-cyan-500/25 blur-[135px]"
         />
 
+        {/* Glow 2: Royal Indigo */}
         <motion.div
           animate={{
-            opacity: transformMode === 1 ? 0.44 : 0.16,
-            scale: transformMode === 1 ? 1.08 : 0.96,
+            opacity: transformMode === 1 ? 0.52 : 0.22,
+            scale: transformMode === 1 ? 1.1 : 0.96,
           }}
           transition={{ duration: 0.9, ease: "easeInOut" }}
           style={{ y: yLayerTwo }}
-          className="absolute top-1/3 -right-24 h-[480px] w-[480px] rounded-full bg-indigo-500/25 blur-[135px]"
+          className="absolute top-1/4 -right-24 h-[520px] w-[520px] rounded-full bg-indigo-500/30 blur-[140px]"
         />
 
+        {/* Glow 3: Warm Amber / Gold */}
         <motion.div
           animate={{
-            opacity: transformMode === 2 ? 0.42 : 0.15,
-            scale: transformMode === 2 ? 1.05 : 0.95,
+            opacity: transformMode === 2 ? 0.48 : 0.18,
+            scale: transformMode === 2 ? 1.06 : 0.95,
           }}
           transition={{ duration: 0.9, ease: "easeInOut" }}
-          className="absolute -bottom-32 left-1/4 h-[440px] w-[440px] rounded-full bg-emerald-500/20 blur-[130px]"
+          className="absolute -bottom-32 left-1/3 h-[460px] w-[460px] rounded-full bg-amber-500/20 blur-[135px]"
         />
 
+        {/* Video-Matched 4D Wireframe Tesseract Cube SVG */}
         <motion.div
           style={{ rotate: rotateLayer }}
           animate={{
-            rotateZ: transformMode === 0 ? 6 : transformMode === 1 ? 38 : 72,
-            scale: transformMode === 1 ? 1.04 : 1,
+            rotateZ: transformMode === 0 ? 0 : transformMode === 1 ? 30 : 60,
+            scale: transformMode === 1 ? 1.08 : 1,
           }}
-          transition={{ duration: 0.9, ease: "easeInOut" }}
-          className="absolute top-28 right-[8%] hidden h-64 w-64 rounded-3xl border border-sky-400/15 bg-sky-400/[0.02] lg:block"
-        />
-        <motion.div
-          animate={{
-            rotateZ: transformMode === 0 ? -12 : transformMode === 1 ? -45 : -82,
-            borderRadius: transformMode === 2 ? "9999px" : "24px",
-          }}
-          transition={{ duration: 0.9, ease: "easeInOut" }}
-          className="absolute bottom-24 left-[6%] hidden h-52 w-52 border border-indigo-400/15 bg-indigo-400/[0.02] lg:block"
-        />
+          transition={{ duration: 1, ease: "easeInOut" }}
+          className="absolute top-24 right-[5%] hidden h-80 w-80 opacity-45 lg:block"
+        >
+          <svg viewBox="0 0 260 260" fill="none" className="h-full w-full">
+            <defs>
+              <linearGradient id="hyperCubeStroke" x1="20" y1="20" x2="240" y2="240" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#38BDF8" />
+                <stop offset="52%" stopColor="#818CF8" />
+                <stop offset="100%" stopColor="#F59E0B" />
+              </linearGradient>
+            </defs>
+            <polygon
+              points="130,18 228,74 228,186 130,242 32,186 32,74"
+              stroke="url(#hyperCubeStroke)"
+              strokeWidth="1.4"
+            />
+            <polygon
+              points="130,66 186,98 186,162 130,194 74,162 74,98"
+              stroke="#38BDF8"
+              strokeWidth="1.2"
+              strokeOpacity="0.8"
+            />
+            <line x1="130" y1="18" x2="130" y2="66" stroke="#38BDF8" strokeWidth="1" />
+            <line x1="228" y1="74" x2="186" y2="98" stroke="#818CF8" strokeWidth="1" />
+            <line x1="228" y1="186" x2="186" y2="162" stroke="#F59E0B" strokeWidth="1" />
+            <line x1="130" y1="242" x2="130" y2="194" stroke="#F59E0B" strokeWidth="1" />
+            <line x1="32" y1="186" x2="74" y2="162" stroke="#38BDF8" strokeWidth="1" />
+            <line x1="32" y1="74" x2="74" y2="98" stroke="#818CF8" strokeWidth="1" />
+            <circle cx="130" cy="66" r="4" fill="#38BDF8" />
+            <circle cx="186" cy="98" r="4" fill="#818CF8" />
+            <circle cx="186" cy="162" r="4" fill="#F59E0B" />
+            <circle cx="74" cy="162" r="4" fill="#38BDF8" />
+            <ellipse
+              cx="130"
+              cy="130"
+              rx="116"
+              ry="42"
+              transform="rotate(-24 130 130)"
+              stroke="#38BDF8"
+              strokeOpacity="0.35"
+              strokeDasharray="4 4"
+            />
+          </svg>
+        </motion.div>
       </div>
 
-      <header className="sticky top-0 z-40 border-b border-slate-800/80 bg-[#060913]/80 backdrop-blur-xl">
+      {/* Top Navigation */}
+      <header className="sticky top-0 z-40 border-b border-cyan-500/15 bg-[#040711]/80 backdrop-blur-xl">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3.5">
           <a href="#top" className="flex items-center gap-2.5 font-semibold tracking-tight">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-sky-400/30 bg-sky-500/10 text-xs font-bold text-sky-300">
-              AP
-            </span>
-            <span className="text-sm text-white sm:text-base">Abhay Rajesh Patle</span>
+            <BrandCubeSymbol className="h-8 w-8" />
+            <div>
+              <span className="block text-sm leading-tight text-white sm:text-base">
+                Abhay Rajesh Patle
+              </span>
+              <span className="block text-[10px] font-medium tracking-wider text-cyan-300/80 uppercase">
+                Cloud • GenAI • Full-Stack
+              </span>
+            </div>
           </a>
 
           <nav className="hidden items-center gap-6 text-sm text-slate-300 md:flex">
-            <a href="#experience" className="transition hover:text-sky-300">Experience</a>
-            <a href="#projects" className="transition hover:text-sky-300">Projects</a>
-            <a href="#skills" className="transition hover:text-sky-300">Skills</a>
-            <a href="#gallery" className="transition hover:text-sky-300">Events &amp; Lab</a>
-            <a href="#contact" className="transition hover:text-sky-300">Contact</a>
+            <a href="#experience" className="transition hover:text-cyan-300">Experience</a>
+            <a href="#projects" className="transition hover:text-cyan-300">Projects</a>
+            <a href="#skills" className="transition hover:text-cyan-300">Skills</a>
+            <a href="#gallery" className="transition hover:text-cyan-300">Events &amp; Lab</a>
+            <a href="#contact" className="transition hover:text-cyan-300">Contact</a>
           </nav>
 
           <button
             onClick={() => setResumeModalOpen(true)}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-sky-500 px-3.5 py-2 text-xs font-medium text-slate-950 transition hover:bg-sky-400 sm:text-sm"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-gradient-to-r from-cyan-400 to-sky-400 px-3.5 py-2 text-xs font-semibold text-slate-950 shadow-[0_0_20px_rgba(56,189,248,0.35)] transition hover:brightness-110 sm:text-sm"
           >
             <FileText className="h-4 w-4" />
             <span>Resumes (4)</span>
@@ -537,6 +643,7 @@ export default function PortfolioPage() {
       </header>
 
       <main id="top" className="relative z-10 mx-auto max-w-6xl px-5">
+        {/* Hero Section */}
         <section className="grid grid-cols-1 items-center gap-10 pt-12 pb-16 lg:grid-cols-12 lg:pt-16 lg:pb-24">
           <motion.div
             initial={{ opacity: 0, y: 18 }}
@@ -544,22 +651,22 @@ export default function PortfolioPage() {
             transition={{ duration: 0.55 }}
             className="space-y-6 lg:col-span-7"
           >
-            <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-slate-700/80 bg-slate-900/70 px-3.5 py-1.5 text-xs text-slate-300">
-              <span className="h-2 w-2 rounded-full bg-emerald-400" />
+            <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-cyan-500/25 bg-slate-900/75 px-3.5 py-1.5 text-xs text-slate-200 shadow-[0_0_24px_rgba(56,189,248,0.1)]">
+              <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34D399]" />
               <span>Pune, Maharashtra</span>
               <span className="text-slate-600">|</span>
               <span>B.Tech CSE &apos;27</span>
               <span className="text-slate-600">|</span>
-              <span className="text-sky-300">AI Fellow @ Handshake AI</span>
+              <span className="text-cyan-300">AI Fellow @ Handshake AI</span>
               <span className="text-slate-600">|</span>
               <span className="text-amber-300">Co-Founder @ AsvaTech</span>
             </div>
 
             <div className="space-y-3">
-              <h1 className="text-3xl font-bold tracking-tight text-white sm:text-5xl">
+              <h1 className="bg-gradient-to-r from-white via-cyan-100 to-indigo-200 bg-clip-text text-3xl font-bold tracking-tight text-transparent sm:text-5xl">
                 Abhay Rajesh Patle
               </h1>
-              <p className="text-base font-medium text-sky-300 sm:text-lg">
+              <p className="text-base font-medium text-cyan-300 sm:text-lg">
                 {currentResume.roleTitle}
               </p>
               <p className="max-w-2xl text-sm leading-relaxed text-slate-300 sm:text-base">
@@ -567,10 +674,11 @@ export default function PortfolioPage() {
               </p>
             </div>
 
-            <div className="space-y-2.5 rounded-2xl border border-slate-800/90 bg-slate-900/60 p-4 backdrop-blur-md">
+            {/* 4-Track ATS Resume Switcher */}
+            <div className="space-y-2.5 rounded-2xl border border-cyan-500/20 bg-slate-900/65 p-4 shadow-[0_0_30px_rgba(56,189,248,0.06)] backdrop-blur-md">
               <div className="flex items-center justify-between text-xs text-slate-400">
                 <span>Select Tailored 1-Page ATS Resume Track</span>
-                <span className="rounded bg-slate-800 px-2 py-0.5 text-slate-300">
+                <span className="rounded border border-cyan-400/25 bg-cyan-500/10 px-2 py-0.5 text-cyan-200">
                   {currentResume.badge}
                 </span>
               </div>
@@ -584,8 +692,8 @@ export default function PortfolioPage() {
                       onClick={() => setSelectedTrack(key)}
                       className={`rounded-lg px-3 py-1.5 text-xs font-medium transition ${
                         active
-                          ? "bg-sky-500 text-slate-950 shadow-sm"
-                          : "border border-slate-800 bg-slate-950/70 text-slate-300 hover:border-slate-700 hover:text-white"
+                          ? "bg-gradient-to-r from-cyan-400 to-sky-400 text-slate-950 font-semibold shadow-[0_0_16px_rgba(56,189,248,0.3)]"
+                          : "border border-slate-800 bg-slate-950/75 text-slate-300 hover:border-cyan-500/40 hover:text-white"
                       }`}
                     >
                       {item.label}
@@ -595,10 +703,11 @@ export default function PortfolioPage() {
               </div>
             </div>
 
+            {/* Action Buttons */}
             <div className="flex flex-wrap items-center gap-3">
               <a
                 href="#projects"
-                className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-slate-950 transition hover:bg-slate-200"
+                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 to-indigo-400 px-4 py-2.5 text-sm font-semibold text-slate-950 shadow-[0_0_24px_rgba(56,189,248,0.3)] transition hover:brightness-110"
               >
                 <span>Explore Projects</span>
                 <ArrowUpRight className="h-4 w-4" />
@@ -606,9 +715,9 @@ export default function PortfolioPage() {
 
               <button
                 onClick={() => setResumeModalOpen(true)}
-                className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900/80 px-4 py-2.5 text-sm font-medium text-white transition hover:border-sky-400/60"
+                className="inline-flex items-center gap-2 rounded-xl border border-cyan-500/30 bg-slate-900/80 px-4 py-2.5 text-sm font-medium text-white transition hover:border-cyan-400"
               >
-                <Download className="h-4 w-4 text-sky-300" />
+                <Download className="h-4 w-4 text-cyan-300" />
                 <span>View / Print {currentResume.label}</span>
               </button>
 
@@ -616,9 +725,9 @@ export default function PortfolioPage() {
                 href="https://github.com/abhaypatle"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-800 bg-slate-900/70 px-3.5 py-2.5 text-sm text-slate-300 transition hover:border-slate-700 hover:text-white"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-800 bg-slate-900/75 px-3.5 py-2.5 text-sm text-slate-300 transition hover:border-cyan-500/40 hover:text-white"
               >
-                <Code2 className="h-4 w-4" />
+                <Code2 className="h-4 w-4 text-cyan-300" />
                 <span>GitHub</span>
               </a>
 
@@ -626,9 +735,9 @@ export default function PortfolioPage() {
                 href="https://linkedin.com/in/abhay-patle-9622162aa"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-800 bg-slate-900/70 px-3.5 py-2.5 text-sm text-slate-300 transition hover:border-slate-700 hover:text-white"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-800 bg-slate-900/75 px-3.5 py-2.5 text-sm text-slate-300 transition hover:border-indigo-400/40 hover:text-white"
               >
-                <Briefcase className="h-4 w-4" />
+                <Briefcase className="h-4 w-4 text-indigo-300" />
                 <span>LinkedIn</span>
               </a>
 
@@ -636,68 +745,89 @@ export default function PortfolioPage() {
                 href="https://asvatech-site.vercel.app"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-xl border border-amber-500/30 bg-amber-500/10 px-3.5 py-2.5 text-sm text-amber-200 transition hover:border-amber-400/60"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-amber-500/35 bg-amber-500/10 px-3.5 py-2.5 text-sm text-amber-200 transition hover:border-amber-400"
               >
-                <Globe className="h-4 w-4" />
+                <Globe className="h-4 w-4 text-amber-300" />
                 <span>AsvaTech</span>
               </a>
             </div>
           </motion.div>
 
+          {/* Video-Style Hexagonal / Glowing Framed Hero Blazer Portrait */}
           <motion.div
             initial={{ opacity: 0, scale: 0.97 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.6 }}
             className="lg:col-span-5"
           >
-            <div className="relative mx-auto max-w-sm rounded-3xl border border-slate-800 bg-slate-900/75 p-3 shadow-2xl backdrop-blur-xl">
-              <div className="overflow-hidden rounded-2xl border border-slate-800/80 bg-slate-950">
-                <img
-                  src="/images/blazer.jpg"
-                  alt="Abhay Rajesh Patle in formal blazer"
-                  className="aspect-[4/4.6] w-full object-cover object-top"
-                />
-              </div>
-              <div className="mt-3 flex items-center justify-between px-1 pb-1">
-                <div>
-                  <p className="text-sm font-semibold text-white">Abhay Rajesh Patle</p>
-                  <p className="text-xs text-slate-400">AWS Cloud | GenAI | FastAPI &amp; React</p>
+            <div className="relative mx-auto max-w-sm">
+              {/* Outer Glowing Cyan/Indigo Halo */}
+              <div className="absolute -inset-1 rounded-[28px] bg-gradient-to-tr from-cyan-400/35 via-indigo-500/25 to-amber-400/35 blur-md" />
+
+              <div className="relative rounded-3xl border border-cyan-400/30 bg-[#080D1C]/90 p-3.5 shadow-2xl backdrop-blur-xl">
+                <div className="relative overflow-hidden rounded-2xl border border-cyan-400/25 bg-slate-950">
+                  <img
+                    src="/images/blazer.jpg"
+                    alt="Abhay Rajesh Patle in formal blazer"
+                    className="aspect-[4/4.6] w-full object-cover object-top"
+                  />
+                  {/* Floating Video-Matched Spec Pills */}
+                  <div className="absolute bottom-3 left-3 flex flex-wrap gap-1.5">
+                    <span className="rounded-md border border-cyan-400/40 bg-[#050914]/85 px-2 py-0.5 text-[11px] font-medium text-cyan-200 backdrop-blur-md">
+                      AWS Certified
+                    </span>
+                    <span className="rounded-md border border-amber-400/40 bg-[#050914]/85 px-2 py-0.5 text-[11px] font-medium text-amber-200 backdrop-blur-md">
+                      AI Engineer
+                    </span>
+                  </div>
                 </div>
-                <span className="rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1 text-xs font-medium text-emerald-300">
-                  CSE &apos;27
-                </span>
+
+                <div className="mt-3.5 flex items-center justify-between px-1 pb-1">
+                  <div className="flex items-center gap-2.5">
+                    <NeuralNodeSymbol accent="#38BDF8" />
+                    <div>
+                      <p className="text-sm font-semibold text-white">Abhay Rajesh Patle</p>
+                      <p className="text-xs text-cyan-300/80">Pune, IN • CSE &apos;27</p>
+                    </div>
+                  </div>
+                  <span className="rounded-lg border border-emerald-400/35 bg-emerald-500/10 px-2.5 py-1 text-xs font-medium text-emerald-300">
+                    Active
+                  </span>
+                </div>
               </div>
             </div>
           </motion.div>
         </section>
 
+        {/* Key Highlights Strip (2nd Prize Removed) */}
         <section className="grid grid-cols-2 gap-3.5 pb-16 sm:grid-cols-4">
-          <div className="rounded-2xl border border-slate-800/90 bg-slate-900/65 p-4 backdrop-blur-md">
-            <p className="text-2xl font-bold text-sky-300">86.44%</p>
+          <div className="rounded-2xl border border-cyan-500/20 bg-slate-900/65 p-4 backdrop-blur-md">
+            <p className="text-2xl font-bold text-cyan-300">86.44%</p>
             <p className="mt-1 text-xs font-medium text-white">Crisis Detection Recall</p>
             <p className="mt-0.5 text-xs text-slate-400">SAHARA 120-msg benchmark</p>
           </div>
-          <div className="rounded-2xl border border-slate-800/90 bg-slate-900/65 p-4 backdrop-blur-md">
-            <p className="text-2xl font-bold text-amber-300">2nd Prize</p>
+          <div className="rounded-2xl border border-amber-500/20 bg-slate-900/65 p-4 backdrop-blur-md">
+            <p className="text-2xl font-bold text-amber-300">Hackathon</p>
             <p className="mt-1 text-xs font-medium text-white">Viksit Nagpur Hackathon 2026</p>
-            <p className="mt-0.5 text-xs text-slate-400">Nagpur Pulse | VNIT &amp; RTMNU</p>
+            <p className="mt-0.5 text-xs text-slate-400">Nagpur Pulse • VNIT &amp; RTMNU</p>
           </div>
-          <div className="rounded-2xl border border-slate-800/90 bg-slate-900/65 p-4 backdrop-blur-md">
+          <div className="rounded-2xl border border-emerald-500/20 bg-slate-900/65 p-4 backdrop-blur-md">
             <p className="text-2xl font-bold text-emerald-300">IFGSCET-2026</p>
             <p className="mt-1 text-xs font-medium text-white">Research Paper Co-Author</p>
             <p className="mt-0.5 text-xs text-slate-400">Safety-Aware AI Wellness</p>
           </div>
-          <div className="rounded-2xl border border-slate-800/90 bg-slate-900/65 p-4 backdrop-blur-md">
+          <div className="rounded-2xl border border-indigo-500/20 bg-slate-900/65 p-4 backdrop-blur-md">
             <p className="text-2xl font-bold text-indigo-300">4x Cohorts</p>
             <p className="mt-1 text-xs font-medium text-white">AWS &amp; Cloud Internships</p>
             <p className="mt-0.5 text-xs text-slate-400">AWS Academy Certified</p>
           </div>
         </section>
 
+        {/* Experience & Ventures */}
         <section id="experience" className="scroll-mt-20 py-14">
           <div className="mb-8 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-sky-400">
+              <p className="text-xs font-semibold uppercase tracking-wider text-cyan-400">
                 Experience &amp; Training
               </p>
               <h2 className="mt-1 text-2xl font-bold text-white sm:text-3xl">
@@ -710,28 +840,35 @@ export default function PortfolioPage() {
           </div>
 
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            {EXPERIENCES.map((exp) => (
+            {EXPERIENCES.map((exp, idx) => (
               <div
                 key={`${exp.org}-${exp.role}`}
-                className="flex flex-col justify-between rounded-2xl border border-slate-800/90 bg-slate-900/65 p-5 backdrop-blur-md transition hover:border-slate-700"
+                className="flex flex-col justify-between rounded-2xl border border-slate-800/90 bg-slate-900/65 p-5 backdrop-blur-md transition hover:border-cyan-500/40"
               >
                 <div>
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="rounded-md border border-sky-400/25 bg-sky-500/10 px-2.5 py-0.5 text-xs font-medium text-sky-300">
-                      {exp.tag}
-                    </span>
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex items-center gap-3">
+                      <NeuralNodeSymbol
+                        accent={idx % 3 === 0 ? "#38BDF8" : idx % 3 === 1 ? "#818CF8" : "#F59E0B"}
+                      />
+                      <div>
+                        <span className="rounded-md border border-cyan-400/25 bg-cyan-500/10 px-2.5 py-0.5 text-xs font-medium text-cyan-300">
+                          {exp.tag}
+                        </span>
+                        <h3 className="mt-1.5 text-lg font-semibold text-white">{exp.role}</h3>
+                      </div>
+                    </div>
                     <span className="text-xs text-slate-400">{exp.period}</span>
                   </div>
 
-                  <h3 className="mt-3 text-lg font-semibold text-white">{exp.role}</h3>
-                  <p className="text-sm font-medium text-slate-300">
+                  <p className="mt-2 text-sm font-medium text-slate-300">
                     {exp.org} <span className="text-slate-500">| {exp.location}</span>
                   </p>
 
                   <ul className="mt-3 space-y-2 text-sm text-slate-300">
                     {exp.points.map((pt, i) => (
                       <li key={i} className="flex items-start gap-2">
-                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-400" />
+                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-400" />
                         <span>{pt}</span>
                       </li>
                     ))}
@@ -739,7 +876,7 @@ export default function PortfolioPage() {
                 </div>
 
                 {exp.image && (
-                  <div className="mt-4 flex items-center gap-3 rounded-xl border border-slate-800 bg-slate-950/70 p-2.5">
+                  <div className="mt-4 flex items-center gap-3 rounded-xl border border-slate-800 bg-slate-950/75 p-2.5">
                     <img
                       src={exp.image}
                       alt={exp.imageCaption || exp.org}
@@ -753,10 +890,11 @@ export default function PortfolioPage() {
           </div>
         </section>
 
+        {/* Projects */}
         <section id="projects" className="scroll-mt-20 py-14">
           <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-sky-400">
+              <p className="text-xs font-semibold uppercase tracking-wider text-cyan-400">
                 Selected Work
               </p>
               <h2 className="mt-1 text-2xl font-bold text-white sm:text-3xl">
@@ -772,8 +910,8 @@ export default function PortfolioPage() {
                     onClick={() => setProjectFilter(tab)}
                     className={`rounded-lg px-3 py-1.5 text-xs font-medium transition ${
                       projectFilter === tab
-                        ? "bg-sky-500 text-slate-950"
-                        : "border border-slate-800 bg-slate-900/70 text-slate-300 hover:border-slate-700"
+                        ? "bg-gradient-to-r from-cyan-400 to-sky-400 text-slate-950 font-semibold"
+                        : "border border-slate-800 bg-slate-900/70 text-slate-300 hover:border-cyan-500/40"
                     }`}
                   >
                     {tab}
@@ -784,26 +922,32 @@ export default function PortfolioPage() {
           </div>
 
           <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
-            {filteredProjects.map((proj) => (
+            {filteredProjects.map((proj, idx) => (
               <div
                 key={proj.id}
-                className="flex flex-col justify-between rounded-2xl border border-slate-800/90 bg-slate-900/65 p-5 backdrop-blur-md transition hover:border-slate-700"
+                className="flex flex-col justify-between rounded-2xl border border-slate-800/90 bg-slate-900/65 p-5 backdrop-blur-md transition hover:border-cyan-500/40"
               >
                 <div>
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="rounded-md border border-emerald-500/25 bg-emerald-500/10 px-2.5 py-0.5 text-xs font-medium text-emerald-300">
-                      {proj.badge}
-                    </span>
-                    <span className="text-xs text-slate-400">{proj.category}</span>
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex items-center gap-3">
+                      <NeuralNodeSymbol
+                        accent={idx % 2 === 0 ? "#38BDF8" : "#F59E0B"}
+                      />
+                      <div>
+                        <span className="rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-xs font-medium text-emerald-300">
+                          {proj.badge}
+                        </span>
+                        <h3 className="mt-1.5 text-lg font-semibold text-white">{proj.title}</h3>
+                      </div>
+                    </div>
                   </div>
 
-                  <h3 className="mt-3 text-lg font-semibold text-white">{proj.title}</h3>
-                  <p className="mt-1 text-sm text-slate-300">{proj.subtitle}</p>
+                  <p className="mt-2 text-sm text-slate-300">{proj.subtitle}</p>
 
                   <ul className="mt-3 space-y-1.5 text-sm text-slate-300">
-                    {proj.points.map((pt, idx) => (
-                      <li key={idx} className="flex items-start gap-2">
-                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-sky-400" />
+                    {proj.points.map((pt, i) => (
+                      <li key={i} className="flex items-start gap-2">
+                        <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-400" />
                         <span>{pt}</span>
                       </li>
                     ))}
@@ -813,7 +957,7 @@ export default function PortfolioPage() {
                     {proj.stack.map((tech) => (
                       <span
                         key={tech}
-                        className="rounded-md border border-slate-800 bg-slate-950/80 px-2 py-0.5 text-xs text-slate-300"
+                        className="rounded-md border border-slate-800 bg-slate-950/85 px-2 py-0.5 text-xs text-slate-300"
                       >
                         {tech}
                       </span>
@@ -824,7 +968,7 @@ export default function PortfolioPage() {
                 <div className="mt-5 flex flex-wrap items-center gap-2.5 border-t border-slate-800/80 pt-3.5">
                   <button
                     onClick={() => setActiveFlowProject(proj)}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-sky-500/30 bg-sky-500/10 px-3 py-1.5 text-xs font-medium text-sky-300 transition hover:bg-sky-500/20"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-cyan-500/35 bg-cyan-500/10 px-3 py-1.5 text-xs font-medium text-cyan-300 transition hover:bg-cyan-500/20"
                   >
                     <Layers className="h-3.5 w-3.5" />
                     <span>System Flow</span>
@@ -834,7 +978,7 @@ export default function PortfolioPage() {
                     href={proj.github}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-slate-800 bg-slate-950/70 px-3 py-1.5 text-xs font-medium text-slate-300 transition hover:border-slate-700 hover:text-white"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-slate-800 bg-slate-950/75 px-3 py-1.5 text-xs font-medium text-slate-300 transition hover:border-slate-700 hover:text-white"
                   >
                     <FolderGit2 className="h-3.5 w-3.5" />
                     <span>GitHub</span>
@@ -845,7 +989,7 @@ export default function PortfolioPage() {
                       href={proj.live}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-slate-800 bg-slate-950/70 px-3 py-1.5 text-xs font-medium text-slate-300 transition hover:border-slate-700 hover:text-white"
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-1.5 text-xs font-medium text-amber-200 transition hover:border-amber-400"
                     >
                       <ExternalLink className="h-3.5 w-3.5" />
                       <span>Live Demo</span>
@@ -857,10 +1001,11 @@ export default function PortfolioPage() {
           </div>
         </section>
 
+        {/* Skills */}
         <section id="skills" className="scroll-mt-20 py-14">
           <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-sky-400">
+              <p className="text-xs font-semibold uppercase tracking-wider text-cyan-400">
                 Technical Stack
               </p>
               <h2 className="mt-1 text-2xl font-bold text-white sm:text-3xl">
@@ -875,8 +1020,8 @@ export default function PortfolioPage() {
                   onClick={() => setActiveSkillTab(group)}
                   className={`rounded-lg px-3 py-1.5 text-xs font-medium transition ${
                     activeSkillTab === group
-                      ? "bg-sky-500 text-slate-950"
-                      : "border border-slate-800 bg-slate-900/70 text-slate-300 hover:border-slate-700"
+                      ? "bg-gradient-to-r from-cyan-400 to-sky-400 text-slate-950 font-semibold"
+                      : "border border-slate-800 bg-slate-900/70 text-slate-300 hover:border-cyan-500/40"
                   }`}
                 >
                   {group}
@@ -886,22 +1031,28 @@ export default function PortfolioPage() {
           </div>
 
           <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
-            {SKILL_GROUPS[activeSkillTab]?.map((skill) => (
+            {SKILL_GROUPS[activeSkillTab]?.map((skill, idx) => (
               <div
                 key={skill.name}
-                className="rounded-2xl border border-slate-800/90 bg-slate-900/65 p-4 backdrop-blur-md"
+                className="flex items-start gap-3 rounded-2xl border border-slate-800/90 bg-slate-900/65 p-4 backdrop-blur-md"
               >
-                <p className="text-sm font-semibold text-white">{skill.name}</p>
-                <p className="mt-1 text-xs text-slate-400">{skill.context}</p>
+                <NeuralNodeSymbol
+                  accent={idx % 3 === 0 ? "#38BDF8" : idx % 3 === 1 ? "#818CF8" : "#F59E0B"}
+                />
+                <div>
+                  <p className="text-sm font-semibold text-white">{skill.name}</p>
+                  <p className="mt-1 text-xs text-slate-400">{skill.context}</p>
+                </div>
               </div>
             ))}
           </div>
         </section>
 
+        {/* Event-Wise Community, Lab & Portrait Gallery (All 9 Photos) */}
         <section id="gallery" className="scroll-mt-20 py-14">
           <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-sky-400">
+              <p className="text-xs font-semibold uppercase tracking-wider text-cyan-400">
                 Community, Lab &amp; Stage
               </p>
               <h2 className="mt-1 text-2xl font-bold text-white sm:text-3xl">
@@ -918,8 +1069,8 @@ export default function PortfolioPage() {
                   onClick={() => setGalleryFilter(tab)}
                   className={`rounded-lg px-3 py-1.5 text-xs font-medium transition ${
                     galleryFilter === tab
-                      ? "bg-sky-500 text-slate-950"
-                      : "border border-slate-800 bg-slate-900/70 text-slate-300 hover:border-slate-700"
+                      ? "bg-gradient-to-r from-cyan-400 to-sky-400 text-slate-950 font-semibold"
+                      : "border border-slate-800 bg-slate-900/70 text-slate-300 hover:border-cyan-500/40"
                   }`}
                 >
                   {tab}
@@ -933,7 +1084,7 @@ export default function PortfolioPage() {
               <button
                 key={item.src}
                 onClick={() => setLightboxItem(item)}
-                className="group overflow-hidden rounded-2xl border border-slate-800/90 bg-slate-900/65 text-left backdrop-blur-md transition hover:border-sky-400/50"
+                className="group overflow-hidden rounded-2xl border border-slate-800/90 bg-slate-900/65 text-left backdrop-blur-md transition hover:border-cyan-400/50"
               >
                 <div className="aspect-[4/3] w-full overflow-hidden bg-slate-950">
                   <img
@@ -944,7 +1095,7 @@ export default function PortfolioPage() {
                 </div>
                 <div className="p-4">
                   <div className="flex items-center justify-between gap-2 text-xs text-slate-400">
-                    <span className="font-medium text-sky-300">{item.eventTag}</span>
+                    <span className="font-medium text-cyan-300">{item.eventTag}</span>
                     <span>{item.dateOrContext}</span>
                   </div>
                   <h3 className="mt-1.5 text-sm font-semibold text-white">{item.title}</h3>
@@ -957,10 +1108,11 @@ export default function PortfolioPage() {
           </div>
         </section>
 
+        {/* Credentials & Education (2nd Prize Removed) */}
         <section className="py-14">
           <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
             <div className="rounded-2xl border border-slate-800/90 bg-slate-900/65 p-6 backdrop-blur-md">
-              <div className="flex items-center gap-2 text-sky-300">
+              <div className="flex items-center gap-2 text-cyan-300">
                 <Award className="h-5 w-5" />
                 <h2 className="text-lg font-semibold text-white">
                   Achievements, Research &amp; Certifications
@@ -972,8 +1124,8 @@ export default function PortfolioPage() {
                   Co-author, &ldquo;SAHARA: A Safety-Aware Architecture for AI-Assisted Mental Wellness Support.&rdquo;
                 </li>
                 <li>
-                  <span className="font-semibold text-white">Hackathon:</span> 2nd Prize at Viksit
-                  Nagpur Hackathon 2026 for Nagpur Pulse (Jan Manthan Foundation, RTMNU &amp; VNIT Nagpur).
+                  <span className="font-semibold text-white">Hackathon:</span> Viksit Nagpur
+                  Hackathon 2026 — Nagpur Pulse (Jan Manthan Foundation, RTMNU &amp; VNIT Nagpur).
                 </li>
                 <li>
                   <span className="font-semibold text-white">AWS Credentials:</span> AWS Academy
@@ -989,7 +1141,7 @@ export default function PortfolioPage() {
             </div>
 
             <div className="rounded-2xl border border-slate-800/90 bg-slate-900/65 p-6 backdrop-blur-md">
-              <div className="flex items-center gap-2 text-sky-300">
+              <div className="flex items-center gap-2 text-cyan-300">
                 <BookOpen className="h-5 w-5" />
                 <h2 className="text-lg font-semibold text-white">Education</h2>
               </div>
@@ -1001,7 +1153,7 @@ export default function PortfolioPage() {
                   <p className="mt-0.5 text-slate-400">
                     Tulsiramji Gaikwad-Patil College of Engineering &amp; Technology (TGPCET), Nagpur
                   </p>
-                  <p className="mt-1 text-xs font-medium text-sky-300">
+                  <p className="mt-1 text-xs font-medium text-cyan-300">
                     CGPA: 8.5 | SGPA: 8.3
                   </p>
                 </div>
@@ -1020,13 +1172,14 @@ export default function PortfolioPage() {
           </div>
         </section>
 
+        {/* Contact & Footer */}
         <footer
           id="contact"
           className="scroll-mt-20 border-t border-slate-800/90 pt-12 pb-16"
         >
-          <div className="flex flex-col justify-between gap-6 rounded-2xl border border-slate-800/90 bg-slate-900/65 p-6 backdrop-blur-md md:flex-row md:items-center">
+          <div className="flex flex-col justify-between gap-6 rounded-2xl border border-cyan-500/20 bg-slate-900/65 p-6 backdrop-blur-md md:flex-row md:items-center">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-sky-400">
+              <p className="text-xs font-semibold uppercase tracking-wider text-cyan-400">
                 Contact
               </p>
               <h2 className="mt-1 text-2xl font-bold text-white">Get in Touch</h2>
@@ -1038,9 +1191,9 @@ export default function PortfolioPage() {
             <div className="flex flex-wrap gap-3">
               <button
                 onClick={() => handleCopy("abhaypatle99@gmail.com", "email")}
-                className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-950/80 px-3.5 py-2 text-xs font-medium text-slate-200 transition hover:border-sky-400"
+                className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-950/80 px-3.5 py-2 text-xs font-medium text-slate-200 transition hover:border-cyan-400"
               >
-                <Mail className="h-4 w-4 text-sky-300" />
+                <Mail className="h-4 w-4 text-cyan-300" />
                 <span>abhaypatle99@gmail.com</span>
                 {copiedField === "email" ? (
                   <Check className="h-3.5 w-3.5 text-emerald-400" />
@@ -1051,9 +1204,9 @@ export default function PortfolioPage() {
 
               <button
                 onClick={() => handleCopy("+91 9356867020", "phone")}
-                className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-950/80 px-3.5 py-2 text-xs font-medium text-slate-200 transition hover:border-sky-400"
+                className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-950/80 px-3.5 py-2 text-xs font-medium text-slate-200 transition hover:border-cyan-400"
               >
-                <Phone className="h-4 w-4 text-sky-300" />
+                <Phone className="h-4 w-4 text-cyan-300" />
                 <span>+91 9356867020</span>
                 {copiedField === "phone" ? (
                   <Check className="h-3.5 w-3.5 text-emerald-400" />
@@ -1081,15 +1234,16 @@ export default function PortfolioPage() {
         </footer>
       </main>
 
-      <div className="fixed right-4 bottom-4 z-40 flex items-center gap-1.5 rounded-full border border-slate-700/90 bg-slate-950/90 p-1.5 text-xs shadow-xl backdrop-blur-md">
-        <span className="px-2 text-[11px] text-slate-400">4D Field:</span>
+      {/* Bottom-Right 3-Transform Switcher */}
+      <div className="fixed right-4 bottom-4 z-40 flex items-center gap-1.5 rounded-full border border-cyan-500/30 bg-[#050914]/90 p-1.5 text-xs shadow-xl backdrop-blur-md">
+        <span className="px-2 text-[11px] text-cyan-200/80">4D Field:</span>
         {[0, 1, 2].map((mode) => (
           <button
             key={mode}
             onClick={() => setTransformMode(mode as 0 | 1 | 2)}
-            className={`h-7 w-7 rounded-full font-medium transition ${
+            className={`h-7 w-7 rounded-full font-semibold transition ${
               transformMode === mode
-                ? "bg-sky-500 text-slate-950"
+                ? "bg-gradient-to-r from-cyan-400 to-indigo-400 text-slate-950"
                 : "text-slate-300 hover:bg-slate-800"
             }`}
           >
@@ -1098,6 +1252,7 @@ export default function PortfolioPage() {
         ))}
       </div>
 
+      {/* System Architecture Flow Modal */}
       <AnimatePresence>
         {activeFlowProject && (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
@@ -1105,11 +1260,11 @@ export default function PortfolioPage() {
               initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.96 }}
-              className="w-full max-w-lg rounded-2xl border border-slate-800 bg-slate-900 p-6 shadow-2xl"
+              className="w-full max-w-lg rounded-2xl border border-cyan-500/25 bg-slate-900 p-6 shadow-2xl"
             >
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <p className="text-xs font-medium text-sky-300">System Flow</p>
+                  <p className="text-xs font-medium text-cyan-300">System Flow</p>
                   <h3 className="mt-1 text-lg font-bold text-white">
                     {activeFlowProject.title}
                   </h3>
@@ -1128,7 +1283,7 @@ export default function PortfolioPage() {
                     key={step}
                     className="flex items-center gap-3 rounded-xl border border-slate-800 bg-slate-950/80 px-4 py-2.5 text-sm text-slate-200"
                   >
-                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-sky-500/15 text-xs font-semibold text-sky-300">
+                    <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-cyan-500/15 text-xs font-semibold text-cyan-300">
                       {idx + 1}
                     </span>
                     <span>{step}</span>
@@ -1140,6 +1295,7 @@ export default function PortfolioPage() {
         )}
       </AnimatePresence>
 
+      {/* Lightbox Modal for All 9 Photos */}
       <AnimatePresence>
         {lightboxItem && (
           <div
@@ -1151,7 +1307,7 @@ export default function PortfolioPage() {
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.96 }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-2xl overflow-hidden rounded-2xl border border-slate-800 bg-slate-900 shadow-2xl"
+              className="w-full max-w-2xl overflow-hidden rounded-2xl border border-cyan-500/25 bg-slate-900 shadow-2xl"
             >
               <div className="flex items-center justify-between border-b border-slate-800 px-4 py-3">
                 <div>
@@ -1180,6 +1336,7 @@ export default function PortfolioPage() {
         )}
       </AnimatePresence>
 
+      {/* Printable Resume Track Modal */}
       <AnimatePresence>
         {resumeModalOpen && (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
@@ -1187,11 +1344,11 @@ export default function PortfolioPage() {
               initial={{ opacity: 0, scale: 0.96 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.96 }}
-              className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-slate-800 bg-slate-900 p-6 shadow-2xl"
+              className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-cyan-500/25 bg-slate-900 p-6 shadow-2xl"
             >
               <div className="flex items-start justify-between gap-4 border-b border-slate-800 pb-4">
                 <div>
-                  <p className="text-xs font-medium text-sky-300">ATS Resume Preview</p>
+                  <p className="text-xs font-medium text-cyan-300">ATS Resume Preview</p>
                   <h3 className="mt-1 text-xl font-bold text-white">
                     Abhay Rajesh Patle - {currentResume.label}
                   </h3>
@@ -1214,7 +1371,7 @@ export default function PortfolioPage() {
                     onClick={() => setSelectedTrack(key)}
                     className={`rounded-lg px-3 py-1.5 text-xs font-medium transition ${
                       selectedTrack === key
-                        ? "bg-sky-500 text-slate-950"
+                        ? "bg-gradient-to-r from-cyan-400 to-sky-400 text-slate-950 font-semibold"
                         : "border border-slate-800 bg-slate-950 text-slate-300"
                     }`}
                   >
@@ -1225,7 +1382,7 @@ export default function PortfolioPage() {
 
               <div className="mt-5 space-y-4 rounded-xl border border-slate-800 bg-slate-950/70 p-5 text-sm text-slate-200">
                 <div>
-                  <p className="font-semibold text-sky-300">{currentResume.roleTitle}</p>
+                  <p className="font-semibold text-cyan-300">{currentResume.roleTitle}</p>
                   <p className="mt-1.5 leading-relaxed text-slate-300">
                     {currentResume.summary}
                   </p>
@@ -1244,7 +1401,7 @@ export default function PortfolioPage() {
               <div className="mt-5 flex justify-end gap-3">
                 <button
                   onClick={() => window.print()}
-                  className="inline-flex items-center gap-2 rounded-xl bg-sky-500 px-4 py-2 text-sm font-semibold text-slate-950 transition hover:bg-sky-400"
+                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-400 to-sky-400 px-4 py-2 text-sm font-semibold text-slate-950 transition hover:brightness-110"
                 >
                   <Download className="h-4 w-4" />
                   <span>Print / Save as PDF</span>
@@ -1257,4 +1414,3 @@ export default function PortfolioPage() {
     </div>
   );
 }
-
